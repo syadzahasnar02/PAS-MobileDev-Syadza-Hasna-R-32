@@ -14,7 +14,7 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return GetMaterialApp(
       title: "PAS Flutter",
-      initialRoute: Routes.homePage,
+      initialRoute: Routes.loginPage,
       getPages: Routes.myPages,
     );
   }

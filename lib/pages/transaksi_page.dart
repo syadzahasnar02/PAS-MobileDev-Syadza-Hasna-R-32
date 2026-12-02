@@ -1,3 +1,4 @@
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:pas_flutter/components/my_button.dart';
@@ -12,132 +13,176 @@ class TransaksiPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color.fromARGB(255, 255, 252, 252),
+      backgroundColor: const Color(0xFFF2F2F2),
       appBar: AppBar(
-        backgroundColor: const Color.fromARGB(255, 241, 215, 222),
+        backgroundColor: Colors.white,
         elevation: 0,
         centerTitle: true,
-        title: Text(
+        title: const Text(
           "Detail Makanan",
           style: TextStyle(
             fontWeight: FontWeight.bold,
-            color: Color.fromARGB(255, 128, 59, 59),
+            color: Color(0xFF171717),
           ),
         ),
+        iconTheme: const IconThemeData(
+          color: Color(0xFF171717),
+        ),
       ),
-      body: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Padding(
-            padding: EdgeInsets.all(16),
-            child: Container(
-              width: double.infinity,
-              color: Colors.white,
-              child: Image.network(
-                controller.image,
-                height: 280,
-                fit: BoxFit.contain,
+      body: SingleChildScrollView(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Padding(
+              padding: const EdgeInsets.all(16),
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(20),
+                child: Image.network(
+                  controller.image,
+                  height: 500,
+                  width: double.infinity,
+                  fit: BoxFit.cover,
+                ),
               ),
             ),
-          ),
-          Padding(
-            padding: EdgeInsets.symmetric(horizontal: 20),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  controller.harga,
-                  style: TextStyle(
-                    fontSize: 24,
-                    fontWeight: FontWeight.bold,
-                    color: Colors.pink,
+
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 20),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    controller.harga,
+                    style: const TextStyle(
+                      fontSize: 25,
+                      fontWeight: FontWeight.bold,
+                      color:  Color(0xFF0F766E),
+                    ),
                   ),
-                ),
-                SizedBox(height: 8),
-                Text(
-                  controller.namaMakanan,
-                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
-                ),
-                SizedBox(height: 8),
-                Divider(height: 24),
-                Text(
-                  "Deskripsi",
-                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
-                ),
-                SizedBox(height: 6),
-                Text(
-                  controller.deskripsi,
-                  maxLines: 3,
-                  overflow: TextOverflow.ellipsis,
-                ),
-                Divider(height: 24),
-                MyInputField2(
-                  myHint: "Masukkan jumlah item",
-                  controller: controller.txtJumlahMakanan,
-                  radius: 20,
-                ),
 
-                MyButton(
-                  text: 'Hitung Sekarang',
-                  onPressed: controller.transaksi,
-                ),
+                  const SizedBox(height: 2),
 
-                const SizedBox(height: 25),
-
-                Obx(() {
-                  if (controller.hasil.value == false) {
-                    return const SizedBox();
-                  }
-
-                  return Container(
-                    width: double.infinity,
-                    padding: const EdgeInsets.all(20),
-                    decoration: BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.circular(15),
+                  Text(
+                    controller.namaMakanan,
+                    style: const TextStyle(
+                      fontSize: 25,
+                      fontWeight: FontWeight.w600,
+                      color: Color(0xFF171717),
                     ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        const Text(
-                          'Hasil Perhitungan',
-                          style: TextStyle(
-                            fontSize: 20,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
+                  ),
 
-                        const SizedBox(height: 20),
+                  const SizedBox(height: 8),
 
-                        Text(
-                          'Subtotal: ${(controller.subtotal.value)}',
-                        ),
+                  const Divider(
+                    height: 24,
+                    color: Color(0xFFE0E0E0),
+                  ),
 
-                        const SizedBox(height: 12),
-
-                        Text(
-                          'PPN (5%): ${(controller.jumlahPPN.value)}',
-                        ),
-
-
-                        const Divider(height: 25),
-
-                        Text(
-                          'Total Bayar: ${(controller.totalBayar.value)}',
-                          style: const TextStyle(
-                            fontSize: 20,
-                            fontWeight: FontWeight.bold,
-                            color: Color.fromARGB(255, 69, 119, 80),
-                          ),
-                        ),
-                      ],
+                  const Text(
+                    "Deskripsi",
+                    style: TextStyle(
+                      fontSize: 20,
+                      fontWeight: FontWeight.bold,
+                      color: Color(0xFF171717),
                     ),
-                  );
-                }),
-              ],
+                  ),
+
+                  const SizedBox(height: 6),
+
+                  Text(
+                    controller.deskripsi,
+                    maxLines: 3,
+                    style: const TextStyle(
+                      fontSize: 17,
+                      color: Color(0xFF666666),
+                    ),
+                  ),
+
+                  const Divider(
+                    height: 24,
+                    color: Color(0xFFE0E0E0),
+                  ),
+
+                  const SizedBox(height: 15),
+
+                  MyInputField2(
+                    myHint: "Masukkan jumlah item",
+                    controller: controller.txtJumlahMakanan,
+                    radius: 20,
+                  ),
+
+                  const SizedBox(height: 15),
+
+                  MyButton(
+                    text: 'Hitung Total Bayar',
+                    onPressed: controller.transaksi,
+                  ),
+
+                  const SizedBox(height: 25),
+
+                  Obx(() {
+                    if (controller.hasil.value == false) {
+                      return const SizedBox();
+                    }
+
+                    return Container(
+                      width: double.infinity,
+                      padding: const EdgeInsets.all(18),
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(15),
+                        border: Border.all(
+                          color: const Color(0xFFE0E0E0),
+                        ),
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const Text(
+                            'Hasil Perhitungan',
+                            style: TextStyle(
+                              fontSize: 18,
+                              fontWeight: FontWeight.bold,
+                              color: Color(0xFF171717),
+                            ),
+                          ),
+
+                          const SizedBox(height: 18),
+
+                          Text(
+                            'Subtotal: Rp${controller.subtotal.value.toStringAsFixed(0)}',
+                          ),
+
+                          const SizedBox(height: 12),
+
+                          Text(
+                            'PPN (5%): Rp${controller.jumlahPPN.value.toStringAsFixed(0)}',
+                          ),
+
+                          const Divider(
+                            height: 25,
+                            color: Color(0xFFE0E0E0),
+                          ),
+
+                          Text(
+                            'Total Bayar: Rp${controller.totalBayar.value.toStringAsFixed(0)}',
+                            style: const TextStyle(
+                              fontSize: 18,
+                              fontWeight: FontWeight.bold,
+                              color: Color(0xFF0F766E),
+                            ),
+                          ),
+                        ],
+                      ),
+                    );
+                  }),
+
+                  const SizedBox(height: 100),
+                ],
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

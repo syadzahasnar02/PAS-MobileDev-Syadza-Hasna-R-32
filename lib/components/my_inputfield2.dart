@@ -15,6 +15,7 @@ class MyInputField2 extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return TextField(
+      
       controller: controller,
       style: const TextStyle(
         fontWeight: FontWeight.bold,
@@ -25,6 +26,10 @@ class MyInputField2 extends StatelessWidget {
         hintStyle: const TextStyle(
           color: Color(0xFFAFAFAF),
           fontWeight: FontWeight.bold,
+        ),
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(20),
+          borderSide: const BorderSide(color: Color(0xFFD0D0D0), width: 0.5),
         ),
       ),
     );
